@@ -17,7 +17,12 @@ New project: the items below are undecided. Ask before choosing one, then replac
 
 - `npm install`, then `npm run build` and `npm start`: the built store at http://localhost:3000
 - `npm run dev`: same address, with live reload (stop `npm start` first, or set `PORT`)
-- `npm run typecheck`: the only automated check so far; there are no tests
+- `npm run typecheck`: types only; there are no tests yet
+- `node .claude/skills/onboard/scripts/check-setup.mjs`: setup, types, catalogue entries and quiet tags. Run it after editing `data/books.json`
+
+## Deployment
+
+Pushing to `main` publishes the site to GitHub Pages (`.github/workflows/deploy.yml`). Pages serves static files only, so anything that needs `server/index.ts` works locally but not on the public site. Payments or orders will need different hosting or an outside service.
 
 ## Conventions
 

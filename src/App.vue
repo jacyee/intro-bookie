@@ -66,7 +66,7 @@ const priceLabel = (price: Book['price']) =>
 async function load() {
   status.value = 'loading'
   try {
-    const response = await fetch('/api/books')
+    const response = await fetch(`${import.meta.env.BASE_URL}api/books.json`)
     if (!response.ok) throw new Error(`Catalogue request failed: ${response.status}`)
     books.value = await response.json()
     status.value = 'ready'

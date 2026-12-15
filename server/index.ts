@@ -10,7 +10,7 @@ const app = express()
 app.disable('x-powered-by')
 
 // Read on every request so catalogue edits show up on refresh, without a restart.
-app.get('/api/books', async (_req, res) => {
+app.get('/api/books.json', async (_req, res) => {
   try {
     const books: unknown = JSON.parse(await readFile(path.join(root, 'data/books.json'), 'utf8'))
     if (!Array.isArray(books)) throw new Error('data/books.json must contain an array')
