@@ -9,14 +9,17 @@ Use that audience to settle open product and design choices: prefer the quiet, s
 New project: the items below are undecided. Ask before choosing one, then replace its TODO with the decision and the reason for it.
 
 - TODO: Format (online shop, physical store website, or both)
-- TODO: Tech stack
-- TODO: Where book data comes from (manual entry, or a catalogue API)
+- Tech stack: Vue 3 and Vite for the page, Express for the server, TypeScript throughout (owner's choice of Node.js, TypeScript and Vue). TypeScript stays on 5.x because `vue-tsc` has not been tested here with 7.
+- Book data: entered by hand in `data/books.json`, matching the `Book` type in `shared/book.ts`. Chosen as the simplest start; revisit if the catalogue outgrows one file.
 - TODO: How payments and orders are handled
 
 ## Commands
 
-TODO: Add the install, run and test commands once the stack exists.
+- `npm install`, then `npm run build` and `npm start`: the built store at http://localhost:3000
+- `npm run dev`: same address, with live reload (stop `npm start` first, or set `PORT`)
+- `npm run typecheck`: the only automated check so far; there are no tests
 
 ## Conventions
 
-TODO: Record only what the code can't show: unwritten rules, reasons behind choices, and gotchas.
+- A `null` `isbn`, `format` or `price` in the catalogue means the owner still has to supply it. Ask for it; the page shows "Price to be confirmed" meanwhile.
+- Quiet tags live in both `shared/book.ts` and the `add-book` skill. Change them together, and add a customer-facing label in `src/App.vue`.

@@ -1,0 +1,64 @@
+[
+  {
+    "title": "Piranesi",
+    "author": ["Susanna Clarke"],
+    "isbn": null, "format": null, "genre": "Fantasy", "price": null,
+    "blurb": "Piranesi lives in a house of endless halls, where statues line the walls and the sea moves through the lower rooms. He keeps careful journals of the tides, the birds and the only other living person he knows. Then small things in his notes stop adding up. This is a short, strange, quiet mystery, told by a narrator who is very good at being alone. It suits a slow evening with the phone in another room.",
+    "contentNote": "death, manipulation",
+    "quietTags": ["solitude", "small-cast"]
+  },
+  {
+    "title": "The Summer Book",
+    "author": ["Tove Jansson"],
+    "isbn": null, "format": null, "genre": "Literary fiction", "price": null,
+    "blurb": "A girl called Sophia and her grandmother spend the summer on a tiny island in the Gulf of Finland. They argue about God, build a miniature Venice in the marsh and watch the weather come in. Each chapter is a small event, complete in itself, with grief sitting quietly at the edges. The humour is dry and the silences are companionable. Read a chapter, look out of the window, then read another.",
+    "contentNote": "death of a parent",
+    "quietTags": ["slow-and-gentle", "small-cast"]
+  },
+  {
+    "title": "A Psalm for the Wild-Built",
+    "author": ["Becky Chambers"],
+    "isbn": null, "format": null, "genre": "Science fiction", "price": null,
+    "blurb": "Dex is a tea monk, who travels from village to village by bicycle wagon, brewing tea and listening to people's troubles. The work is good, and still something is missing, so Dex turns off the road and into the wilderness. There they meet a robot with a simple question: what do people need? What follows is mostly two travellers talking as they walk. It is short, kind and unhurried, with room to think between the pages.",
+    "quietTags": ["one-sitting", "comfort-read", "slow-and-gentle"]
+  },
+  {
+    "title": "The Remains of the Day",
+    "author": ["Kazuo Ishiguro"],
+    "isbn": null, "format": null, "genre": "Literary fiction", "price": null,
+    "blurb": "In the summer of 1956, an ageing butler named Stevens borrows his employer's car and drives west across England to visit a former colleague. Along the way he thinks about dignity, good service and the great house where he has spent his life. He tells you a great deal, and leaves out more. The prose is perfectly composed, like its narrator, and the feeling gathers underneath. One for long, attentive evenings.",
+    "contentNote": "antisemitism, death of a parent",
+    "quietTags": ["deep-dive", "solitude"]
+  },
+  {
+    "title": "Convenience Store Woman",
+    "author": ["Sayaka Murata"],
+    "isbn": null, "format": null, "genre": "Literary fiction", "price": null,
+    "blurb": "Keiko has worked in the same Tokyo convenience store for eighteen years. She knows the chime of the door, the rhythm of the shelves and exactly what to say to each customer. The shop makes sense to her; other people's expectations do not. As family and friends press her to want a more ordinary life, she looks for a way to make them stop. Brief, deadpan and odd, it can be read between lunch and dinner.",
+    "contentNote": "misogyny, pressure to conform",
+    "quietTags": ["one-sitting", "small-cast"]
+  },
+  {
+    "title": "The Housekeeper and the Professor",
+    "author": ["Yoko Ogawa"],
+    "isbn": null, "format": null, "genre": "Literary fiction", "price": null,
+    "blurb": "A mathematician's memory lasts only eighty minutes, so each morning he meets his housekeeper for the first time. He asks for her shoe size and tells her what is remarkable about the number. Soon her ten-year-old son is joining them after school, and the three settle into a routine of meals, baseball and equations. No maths is needed to follow along. It is a tender, orderly book about finding a way to be company.",
+    "contentNote": "brain injury, memory loss",
+    "quietTags": ["small-cast", "slow-and-gentle"]
+  },
+  {
+    "title": "Gilead",
+    "author": ["Marilynne Robinson"],
+    "isbn": null, "format": null, "genre": "Literary fiction", "price": null,
+    "blurb": "In 1956, in a small Iowa town, an elderly minister begins a long letter to his young son, who will grow up without him. He writes about his father and grandfather, about sermons kept in boxes in the attic, and about the light on an ordinary morning. There are no chapters, only pauses. The book moves at the speed of someone thinking carefully, and it rewards being read the same way.",
+    "contentNote": "terminal illness, racism",
+    "quietTags": ["deep-dive", "slow-and-gentle", "solitude"]
+  },
+  {
+    "title": "Quiet",
+    "author": ["Susan Cain"],
+    "isbn": null, "format": null, "genre": "Non-fiction", "price": null,
+    "blurb": "Open-plan offices, group projects, brainstorming sessions: much of modern life is arranged for people who think out loud. Susan Cain asks how that came to be the ideal, and what gets lost when everyone is measured against it. She draws on psychology research, history and interviews, moving from business school classrooms to a public bus in Montgomery. The chapters are clear and self-contained, so it is easy to put down and return to.",
+    "quietTags": ["deep-dive"]
+  }
+]
