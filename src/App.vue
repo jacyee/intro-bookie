@@ -39,12 +39,11 @@ watch(books, ([first]) => {
 async function openFromAddress() {
   const key = new URLSearchParams(location.hash.slice(1)).get('book')
   if (!key || !books.value.some((book) => bookKey(book) === key)) return
-  mood.value = null
   selectedKey.value = key
   // Cleared so that following the same link again still counts as a change.
   history.replaceState(history.state, '', location.pathname + location.search)
   await nextTick()
-  document.getElementById('shelf')?.scrollIntoView({ block: 'start' })
+  document.getElementById('open-book')?.scrollIntoView({ block: 'start' })
 }
 watch(status, (now) => {
   if (now === 'ready') void openFromAddress()
@@ -89,7 +88,7 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
         </button>
       </div>
 
-      <section id="shelf" class="shelf" aria-label="Book shelf">
+      <section class="shelf" aria-label="Book shelf">
         <button
           v-for="{ book, index, key } in shelf"
           :key="key"
@@ -105,7 +104,7 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
         </button>
       </section>
 
-      <article v-if="selected" class="book" aria-live="polite">
+      <article v-if="selected" id="open-book" class="book" aria-live="polite">
         <div class="book-heading">
           <h2>{{ selected.title }}</h2>
           <p>{{ selected.author.join(', ') }}</p>
