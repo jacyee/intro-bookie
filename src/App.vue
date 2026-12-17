@@ -28,10 +28,11 @@ const shelf = computed(() =>
     .map((book, index) => ({ book, index, key: bookKey(book) }))
     .filter(({ book }) => !mood.value || book.quietTags.includes(mood.value)),
 )
-const selected = computed(() => shelf.value.find(({ key }) => key === selectedKey.value)?.book)
+// Looked up in the full catalogue, so choosing a mood never closes the book being read.
+const selected = computed(() => books.value.find((book) => bookKey(book) === selectedKey.value))
 
-watch(shelf, (entries) => {
-  if (!entries.some(({ key }) => key === selectedKey.value)) selectedKey.value = entries[0]?.key ?? null
+watch(books, ([first]) => {
+  if (!selected.value) selectedKey.value = first ? bookKey(first) : null
 })
 
 // Pile links name a book in the address: #book=<key>
