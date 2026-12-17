@@ -31,7 +31,10 @@ onMounted(loadCatalogues)
   <main>
     <section class="intro">
       <h1>A few things for staying in.</h1>
-      <p>Cosy company for a book. Look for as long as you like.</p>
+      <p>
+        Cosy company for a book. Look for as long as you like. You can't order here yet, but you can browse and keep a
+        pile.
+      </p>
     </section>
 
     <p v-if="status === 'loading'" class="message" role="status">Opening the cupboard…</p>

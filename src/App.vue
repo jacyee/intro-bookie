@@ -61,7 +61,10 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
   <main>
     <section class="intro">
       <h1>Take your time. Nobody will ask if you need help.</h1>
-      <p>A small book store for introverts. Pull a book off the shelf to read about it.</p>
+      <p>
+        A small book store for introverts. Pull a book off the shelf to read about it. You can't order here yet, but
+        you can browse and keep a pile.
+      </p>
     </section>
 
     <p v-if="status === 'loading'" class="message" role="status">Opening the shop…</p>

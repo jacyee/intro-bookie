@@ -33,4 +33,4 @@ export function loadCatalogues() {
 export const priceLabel = (price: Price | null) =>
   price
     ? new Intl.NumberFormat(undefined, { style: 'currency', currency: price.currency }).format(price.amount)
-    : 'Price to be confirmed'
+    : 'No price yet'
