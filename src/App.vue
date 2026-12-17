@@ -111,7 +111,7 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
         </div>
         <div class="book-body">
           <p class="blurb">{{ selected.blurb }}</p>
-          <p v-if="selected.contentNote" class="note">Content note: {{ selected.contentNote }}</p>
+          <p class="note">Content note: {{ selected.contentNote ?? 'none listed' }}</p>
         </div>
         <div class="book-facts">
           <p class="price">{{ priceLabel(selected.price) }}</p>
