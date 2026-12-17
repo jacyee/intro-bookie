@@ -28,22 +28,22 @@ const shelf = computed(() =>
     .map((book, index) => ({ book, index, key: bookKey(book) }))
     .filter(({ book }) => !mood.value || book.quietTags.includes(mood.value)),
 )
-const selected = computed(() => shelf.value.find(({ key }) => key === selectedKey.value)?.book)
+// Looked up in the full catalogue, so choosing a mood never closes the book being read.
+const selected = computed(() => books.value.find((book) => bookKey(book) === selectedKey.value))
 
-watch(shelf, (entries) => {
-  if (!entries.some(({ key }) => key === selectedKey.value)) selectedKey.value = entries[0]?.key ?? null
+watch(books, ([first]) => {
+  if (!selected.value) selectedKey.value = first ? bookKey(first) : null
 })
 
 // Pile links name a book in the address: #book=<key>
 async function openFromAddress() {
   const key = new URLSearchParams(location.hash.slice(1)).get('book')
   if (!key || !books.value.some((book) => bookKey(book) === key)) return
-  mood.value = null
   selectedKey.value = key
   // Cleared so that following the same link again still counts as a change.
   history.replaceState(history.state, '', location.pathname + location.search)
   await nextTick()
-  document.getElementById('shelf')?.scrollIntoView({ block: 'start' })
+  document.getElementById('open-book')?.scrollIntoView({ block: 'start' })
 }
 watch(status, (now) => {
   if (now === 'ready') void openFromAddress()
@@ -61,12 +61,15 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
   <main>
     <section class="intro">
       <h1>Take your time. Nobody will ask if you need help.</h1>
-      <p>A small book store for introverts. Pull a book off the shelf to read about it.</p>
+      <p>
+        A small book store for introverts. Pull a book off the shelf to read about it. You can't order here yet, but
+        you can browse and keep a pile.
+      </p>
     </section>
 
     <p v-if="status === 'loading'" class="message" role="status">Opening the shop…</p>
     <div v-else-if="status === 'failed'" class="message" role="alert">
-      <p>The shelf didn't load. Check that the shop's server is running, then try again.</p>
+      <p>The shelf didn't load. You can try again now or come back later.</p>
       <button class="main-button" type="button" @click="load">Try again</button>
     </div>
     <p v-else-if="!books.length" class="message">The shelf is empty for now. Books will appear here once they're added.</p>
@@ -85,7 +88,7 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
         </button>
       </div>
 
-      <section id="shelf" class="shelf" aria-label="Book shelf">
+      <section class="shelf" aria-label="Book shelf">
         <button
           v-for="{ book, index, key } in shelf"
           :key="key"
@@ -101,14 +104,14 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
         </button>
       </section>
 
-      <article v-if="selected" class="book" aria-live="polite">
+      <article v-if="selected" id="open-book" class="book" aria-live="polite">
         <div class="book-heading">
           <h2>{{ selected.title }}</h2>
           <p>{{ selected.author.join(', ') }}</p>
         </div>
         <div class="book-body">
           <p class="blurb">{{ selected.blurb }}</p>
-          <p v-if="selected.contentNote" class="note">Content note: {{ selected.contentNote }}</p>
+          <p class="note">Content note: {{ selected.contentNote ?? 'none listed' }}</p>
         </div>
         <div class="book-facts">
           <p class="price">{{ priceLabel(selected.price) }}</p>

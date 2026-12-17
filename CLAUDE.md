@@ -28,7 +28,7 @@ Pushing to `main` publishes the site to GitHub Pages (`.github/workflows/deploy.
 
 ## Conventions
 
-- A `null` `isbn`, `format` or `price` in the catalogue means the owner still has to supply it. Ask for it; the page shows "Price to be confirmed" meanwhile.
+- A `null` `isbn`, `format` or `price` in the catalogue means the owner still has to supply it. Ask for it; the page shows "No price yet" meanwhile.
 - In `data/merch.json`, a `null` `description` or `price` means the same. Also ask for tea ingredients and allergens, and candle scent and safety details; they go in `contents`.
 - A merchandise `id` is permanent: saved piles and links use it.
 - Quiet tags live in both `shared/book.ts` and the `add-book` skill. Change them together, and add a customer-facing label in `src/App.vue`.

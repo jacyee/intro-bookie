@@ -1,7 +1,12 @@
 import { ref, watch, type Ref } from 'vue'
 
-/** A ref remembered on this device. Still works, unsaved, if storage is blocked. */
-export function stored<T>(key: string, fallback: T, isValid: (value: unknown) => value is T): Ref<T> {
+/** A ref remembered in this browser. Still works, unsaved, if storage is blocked; `onSave` hears which. */
+export function stored<T>(
+  key: string,
+  fallback: T,
+  isValid: (value: unknown) => value is T,
+  onSave?: (saved: boolean) => void,
+): Ref<T> {
   function read(otherwise: T): T {
     try {
       const saved: unknown = JSON.parse(localStorage.getItem(key) ?? 'null')
@@ -14,8 +19,9 @@ export function stored<T>(key: string, fallback: T, isValid: (value: unknown) =>
   watch(value, (next) => {
     try {
       localStorage.setItem(key, JSON.stringify(next))
+      onSave?.(true)
     } catch {
-      // Nothing to do: the value lasts until the page closes.
+      onSave?.(false) // The value lasts until the customer leaves the page.
     }
   })
   // Another tab, or another page before pressing Back, may have saved something newer.
