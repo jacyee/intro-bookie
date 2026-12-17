@@ -69,7 +69,7 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
 
     <p v-if="status === 'loading'" class="message" role="status">Opening the shop…</p>
     <div v-else-if="status === 'failed'" class="message" role="alert">
-      <p>The shelf didn't load. Check that the shop's server is running, then try again.</p>
+      <p>The shelf didn't load. You can try again now or come back later.</p>
       <button class="main-button" type="button" @click="load">Try again</button>
     </div>
     <p v-else-if="!books.length" class="message">The shelf is empty for now. Books will appear here once they're added.</p>
