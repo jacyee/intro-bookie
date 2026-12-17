@@ -9,6 +9,11 @@ export const quietTags = [
 
 export type QuietTag = (typeof quietTags)[number]
 
+export interface Price {
+  amount: number
+  currency: string
+}
+
 /** null marks a detail the shop owner still has to supply. */
 export interface Book {
   title: string
@@ -16,7 +21,7 @@ export interface Book {
   isbn: string | null
   format: 'paperback' | 'hardback' | 'ebook' | 'audiobook' | null
   genre: string
-  price: { amount: number; currency: string } | null
+  price: Price | null
   blurb: string
   contentNote?: string
   quietTags: QuietTag[]

@@ -2,20 +2,25 @@
 
 ## From catalogue to shelf
 
-1. `data/books.json` holds every book. It is the only data store.
-2. `server/index.ts` reads that file on each request to `GET /api/books.json`, so edits appear on refresh without a restart. The same server delivers the page: live from source with `npm run dev`, or from `dist/` with `npm start`. The public site on GitHub Pages has no server: the build copies the catalogue to the same path, so book changes appear there after the next deploy.
-3. `src/App.vue` fetches the books once on load, then does all mood filtering in the browser.
-4. `shared/book.ts` defines the `Book` type and the quiet tags. The server does not validate books against it, so a malformed entry reaches the page. The onboarding setup check catches most such mistakes.
+1. `data/books.json` holds every book, and `data/merch.json` all merchandise. They are the only data stores.
+2. `server/index.ts` reads those files on each request to `GET /api/books.json` and `GET /api/merch.json`, so edits appear on refresh without a restart. The same server delivers the page: live from source with `npm run dev`, or from `dist/` with `npm start`. The public site on GitHub Pages has no server: the build copies both files to the same paths, so changes appear there after the next deploy.
+3. There are two pages: `index.html` runs `src/App.vue` (books) and `merchandise.html` runs `src/Merchandise.vue`. Each fetches both files once on load through `src/catalogue.ts`, because the pile can hold either. `src/App.vue` does all mood filtering in the browser.
+4. `shared/book.ts` defines the `Book` type and the quiet tags; `shared/merch.ts` defines merchandise. The server does not validate entries against them, so a malformed entry reaches the page. The onboarding setup check catches most such mistakes.
 
 ## Where to change things
 
 | To change | Go to |
 |---|---|
 | Books | `data/books.json`, using the `add-book` skill |
-| Page content, filtering, the pile | `src/App.vue` |
+| Merchandise | `data/merch.json` |
+| Book page content and filtering | `src/App.vue` |
+| Merchandise page content | `src/Merchandise.vue` |
+| The pile, on both pages | `src/PileSection.vue` and `src/pile.ts` |
+| Navigation and the light switch | `src/SiteHeader.vue` |
 | Colours, spacing, light and dim themes | `src/style.css` (theme colours are variables at the top) |
-| What gets remembered on the device | `src/stored.ts` and its uses in `src/App.vue` |
+| What gets remembered on the device | `src/stored.ts` and its uses in `src/pile.ts` and `src/SiteHeader.vue` |
 | Fields a book can have | `shared/book.ts`, then `src/App.vue` and the `add-book` skill |
+| Fields or kinds merchandise can have | `shared/merch.ts`, then `src/Merchandise.vue` and the setup check |
 | API or port | `server/index.ts` |
 
 ## Choices that look odd until explained
