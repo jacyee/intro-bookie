@@ -121,9 +121,55 @@ function checkCatalogue(tags) {
   }
 }
 
+function checkMerch() {
+  let items
+  try {
+    items = JSON.parse(read('data/merch.json'))
+  } catch (error) {
+    return fail(`data/merch.json could not be read: ${error.message}`, 'restore the file or correct its JSON')
+  }
+  if (!Array.isArray(items)) return fail('data/merch.json is not a list', 'wrap the items in [ ]')
+
+  const list = read('shared/merch.ts').match(/merchKinds = \[([^\]]*)\]/)?.[1] ?? ''
+  const kinds = [...list.matchAll(/'([^']+)'/g)].map((match) => match[1])
+  if (!kinds.length) {
+    return fail('No merchandise kinds found in shared/merch.ts', 'restore the merchKinds list, or update this script if it moved')
+  }
+
+  let valid = true
+  const seen = new Set()
+  items.forEach((entry, index) => {
+    const item = entry ?? {}
+    const problems = []
+    if (typeof item.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.id)) {
+      problems.push('id must be lower-case words joined by hyphens')
+    } else if (['app', 'pile-heading'].includes(item.id)) problems.push('id is already used by the page')
+    if (seen.has(item.id)) problems.push('id is used by an earlier item')
+    seen.add(item.id)
+    if (!isText(item.name)) problems.push('name is missing')
+    if (!kinds.includes(item.kind)) problems.push(`kind must be one of ${kinds.join(', ')}`)
+    if (item.description !== null && !isText(item.description)) problems.push('description must be null or text')
+    if (item.contents !== undefined && !isText(item.contents)) problems.push('contents must be text, or left out')
+    if (item.price !== null && !isPrice(item.price)) {
+      problems.push('price must be null or like { "amount": 9.99, "currency": "USD" }')
+    }
+    if (problems.length) {
+      valid = false
+      fail(`${isText(item.name) ? item.name : `item ${index + 1}`}: ${problems.join('; ')}`, 'correct the entry in data/merch.json')
+    }
+  })
+  if (valid) pass(`Merchandise: ${items.length} items`)
+
+  for (const field of ['description', 'price']) {
+    const count = items.filter((item) => item?.[field] === null).length
+    if (count) note(`${count} of ${items.length} merchandise items are waiting on the owner for: ${field}`)
+  }
+}
+
 checkNode()
 checkTypes()
 checkCatalogue(readTags())
+checkMerch()
 
 console.log(failures ? `\n${failures} to fix.` : '\nReady.')
 process.exitCode = failures ? 1 : 0

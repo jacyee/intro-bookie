@@ -10,16 +10,20 @@ const app = express()
 app.disable('x-powered-by')
 
 // Read on every request so catalogue edits show up on refresh, without a restart.
-app.get('/api/books.json', async (_req, res) => {
-  try {
-    const books: unknown = JSON.parse(await readFile(path.join(root, 'data/books.json'), 'utf8'))
-    if (!Array.isArray(books)) throw new Error('data/books.json must contain an array')
-    res.json(books)
-  } catch (error) {
-    console.error('Could not read the catalogue:', error)
-    res.status(500).json({ error: 'Could not read the catalogue' })
-  }
-})
+function serveCatalogue(name: 'books' | 'merch') {
+  app.get(`/api/${name}.json`, async (_req, res) => {
+    try {
+      const entries: unknown = JSON.parse(await readFile(path.join(root, `data/${name}.json`), 'utf8'))
+      if (!Array.isArray(entries)) throw new Error(`data/${name}.json must contain an array`)
+      res.json(entries)
+    } catch (error) {
+      console.error(`Could not read data/${name}.json:`, error)
+      res.status(500).json({ error: 'Could not read the catalogue' })
+    }
+  })
+}
+serveCatalogue('books')
+serveCatalogue('merch')
 
 if (isDev) {
   const { createServer } = await import('vite')

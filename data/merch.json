@@ -1,0 +1,37 @@
+[
+  {
+    "id": "mug",
+    "name": "Mug",
+    "kind": "mug",
+    "price": null,
+    "description": "A ceramic mug"
+  },
+  {
+    "id": "tea",
+    "name": "Tea",
+    "kind": "tea",
+    "price": null,
+    "description": "Tea bag: jasmine, green tea, and chamomile"
+  },
+  {
+    "id": "candle",
+    "name": "Candle",
+    "kind": "candle",
+    "price": null,
+    "description": "A scented candle"
+  },
+  {
+    "id": "blanket",
+    "name": "Blanket",
+    "kind": "blanket",
+    "price": null,
+    "description": "A soft, warm blanket"
+  },
+  {
+    "id": "socks",
+    "name": "Socks",
+    "kind": "socks",
+    "price": null,
+    "description": "Warm, cozy socks"
+  }
+]

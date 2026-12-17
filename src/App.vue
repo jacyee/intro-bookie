@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch, watchEffect } from 'vue'
-import { bookKey, quietTags, type Book, type QuietTag } from '../shared/book'
-import { stored } from './stored'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { bookKey, quietTags, type QuietTag } from '../shared/book'
+import { bookCatalogue, loadCatalogues, priceLabel } from './catalogue'
+import { inPile, togglePile } from './pile'
+import PileSection from './PileSection.vue'
+import SiteHeader from './SiteHeader.vue'
 
 const moods: Record<QuietTag, string> = {
   'one-sitting': 'Done in an evening',
@@ -12,24 +15,9 @@ const moods: Record<QuietTag, string> = {
   'comfort-read': 'Comforting',
 }
 
-const books = ref<Book[]>([])
-const status = ref<'loading' | 'ready' | 'failed'>('loading')
+const { items: books, status, load } = bookCatalogue
 const mood = ref<QuietTag | null>(null)
 const selectedKey = ref<string | null>(null)
-
-const pile = stored<string[]>(
-  'intro-bookie:pile',
-  [],
-  (v): v is string[] => Array.isArray(v) && v.every((item) => typeof item === 'string'),
-)
-const dimmed = stored<boolean>(
-  'intro-bookie:dimmed',
-  matchMedia('(prefers-color-scheme: dark)').matches,
-  (v): v is boolean => typeof v === 'boolean',
-)
-watchEffect(() => {
-  document.documentElement.dataset.light = dimmed.value ? 'low' : 'day'
-})
 
 const availableMoods = computed(() =>
   quietTags.filter((tag) => books.value.some((book) => book.quietTags.includes(tag))),
@@ -41,50 +29,34 @@ const shelf = computed(() =>
     .filter(({ book }) => !mood.value || book.quietTags.includes(mood.value)),
 )
 const selected = computed(() => shelf.value.find(({ key }) => key === selectedKey.value)?.book)
-const pileBooks = computed(() => books.value.filter((book) => pile.value.includes(bookKey(book))))
 
 watch(shelf, (entries) => {
   if (!entries.some(({ key }) => key === selectedKey.value)) selectedKey.value = entries[0]?.key ?? null
 })
 
-const inPile = (book: Book) => pile.value.includes(bookKey(book))
-function togglePile(book: Book) {
-  const key = bookKey(book)
-  pile.value = inPile(book) ? pile.value.filter((item) => item !== key) : [...pile.value, key]
-}
-function openFromPile(book: Book) {
+// Pile links name a book in the address: #book=<key>
+async function openFromAddress() {
+  const key = new URLSearchParams(location.hash.slice(1)).get('book')
+  if (!key || !books.value.some((book) => bookKey(book) === key)) return
   mood.value = null
-  selectedKey.value = bookKey(book)
+  selectedKey.value = key
+  // Cleared so that following the same link again still counts as a change.
+  history.replaceState(history.state, '', location.pathname + location.search)
+  await nextTick()
   document.getElementById('shelf')?.scrollIntoView({ block: 'start' })
 }
-
-const priceLabel = (price: Book['price']) =>
-  price
-    ? new Intl.NumberFormat(undefined, { style: 'currency', currency: price.currency }).format(price.amount)
-    : 'Price to be confirmed'
-
-async function load() {
-  status.value = 'loading'
-  try {
-    const response = await fetch(`${import.meta.env.BASE_URL}api/books.json`)
-    if (!response.ok) throw new Error(`Catalogue request failed: ${response.status}`)
-    books.value = await response.json()
-    status.value = 'ready'
-  } catch (error) {
-    console.error(error)
-    status.value = 'failed'
-  }
-}
-onMounted(load)
+watch(status, (now) => {
+  if (now === 'ready') void openFromAddress()
+})
+onMounted(() => {
+  addEventListener('hashchange', openFromAddress)
+  loadCatalogues()
+})
+onUnmounted(() => removeEventListener('hashchange', openFromAddress))
 </script>
 
 <template>
-  <header class="top">
-    <p class="name">intro-bookie</p>
-    <button class="quiet-button" type="button" @click="dimmed = !dimmed">
-      {{ dimmed ? 'Turn the lights up' : 'Dim the lights' }}
-    </button>
-  </header>
+  <SiteHeader page="books" />
 
   <main>
     <section class="intro">
@@ -147,32 +119,13 @@ onMounted(load)
           <ul>
             <li v-for="tag in selected.quietTags" :key="tag">{{ moods[tag] }}</li>
           </ul>
-          <button class="main-button" type="button" @click="togglePile(selected)">
-            {{ inPile(selected) ? 'Take off my pile' : 'Put on my pile' }}
+          <button class="main-button" type="button" @click="togglePile(bookKey(selected))">
+            {{ inPile(bookKey(selected)) ? 'Take off my pile' : 'Put on my pile' }}
           </button>
         </div>
       </article>
-
-      <section class="pile" aria-labelledby="pile-heading">
-        <h2 id="pile-heading">Your pile</h2>
-        <p v-if="!pileBooks.length">Nothing here yet. Books you put aside are remembered on this device only.</p>
-        <template v-else>
-          <p>Remembered on this device only, for as long as you like.</p>
-          <ul>
-            <li v-for="book in pileBooks" :key="bookKey(book)">
-              <button class="pile-title" type="button" @click="openFromPile(book)">{{ book.title }}</button>
-              <button
-                class="quiet-button"
-                type="button"
-                :aria-label="`Take ${book.title} off my pile`"
-                @click="togglePile(book)"
-              >
-                Take off
-              </button>
-            </li>
-          </ul>
-        </template>
-      </section>
     </template>
+
+    <PileSection />
   </main>
 </template>
