@@ -32,3 +32,17 @@ Pushing to `main` publishes the site to GitHub Pages (`.github/workflows/deploy.
 - In `data/merch.json`, a `null` `description` or `price` means the same. Also ask for tea ingredients and allergens, and candle scent and safety details; they go in `contents`.
 - A merchandise `id` is permanent: saved piles and links use it.
 - Quiet tags live in both `shared/book.ts` and the `add-book` skill. Change them together, and add a customer-facing label in `src/App.vue`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for jacyee/intro-bookie, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels, named after their roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, created only when they're needed. See `docs/agents/domain.md`.
