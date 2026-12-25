@@ -59,7 +59,7 @@
     "author": ["Susan Cain"],
     "isbn": null, "format": null, "genre": "Non-fiction", "price": null,
     "blurb": "Open-plan offices, group projects, brainstorming sessions: much of modern life is arranged for people who think out loud. Susan Cain asks how that came to be the ideal, and what gets lost when everyone is measured against it. She draws on psychology research, history and interviews, moving from business school classrooms to a public bus in Montgomery. The chapters are clear and self-contained, so it is easy to put down and return to.",
-    "quietTags": ["deep-dive"]
+    "quietTags": ["deep-dive", "slow-and-gentle"]
   },
   {
     "title": "The Living Mountain",
@@ -68,5 +68,41 @@
     "blurb": "In the 1940s, Nan Shepherd wrote about the Cairngorms, the mountains she had walked all her life. Then she put the manuscript in a drawer, where it stayed for more than thirty years. She is not interested in reaching summits. She writes about going into the hills instead: water, frost, light, birds, sleeping out on the plateau, and how the body learns a place. The chapters are short and can be read in any order. It suits a slow morning, with tea going cold.",
     "quietTags": ["solitude", "slow-and-gentle"],
     "pages": 160
+  },
+  {
+    "title": "Solitude",
+    "author": ["Netta Weinstein", "Heather Hansen", "Thuy-vy T. Nguyen"],
+    "isbn": "9781009256612", "format": "paperback", "genre": "Non-fiction", "price": { "amount": 15.99, "currency": "GBP" },
+    "blurb": "An afternoon alone can feel like a rest or like a sentence, and much depends on whether you chose it. Two psychologists who study solitude, writing with a journalist, look at what happens when we are by ourselves: how time alone can settle strong feelings, and how to balance it with company. They treat it as an ordinary part of a good life, without pretending it is always easy. One to read slowly, a chapter at a time, with the door closed.",
+    "contentNote": "involuntary isolation, including solitary confinement",
+    "quietTags": ["solitude", "deep-dive"],
+    "pages": 296
+  },
+  {
+    "title": "How to Be Yourself",
+    "author": ["Ellen Hendriksen"],
+    "isbn": "9781250122223", "format": "paperback", "genre": "Non-fiction", "price": { "amount": 14.99, "currency": "GBP" },
+    "blurb": "There is a voice that replays a conversation hours later and finds fault with it. Ellen Hendriksen, a clinical psychologist who has lived with social anxiety herself, looks at where that voice comes from and how to turn it down. She is careful to separate social anxiety, which is about fear, from introversion, which needs no fixing. The advice is practical and can be tried privately, at your own pace. It is a book, not a replacement for professional care.",
+    "contentNote": "social anxiety, fear of judgement",
+    "quietTags": ["deep-dive"],
+    "pages": 320
+  },
+  {
+    "title": "Wintering",
+    "author": ["Katherine May"],
+    "isbn": "9781846045998", "format": "paperback", "genre": "Non-fiction", "price": { "amount": 12.99, "currency": "GBP" },
+    "blurb": "Some winters arrive in the middle of a warm year. When illness in her family and then her own poor health bring ordinary life to a halt, Katherine May stops trying to hurry through it. She looks instead at how people and animals get through the cold, and at what rest and retreat are for. This is a memoir, not a set of instructions, and it leaves the hard parts in. It suits a dark afternoon with nowhere to be.",
+    "contentNote": "family illness, chronic ill health, a child's anxiety, bullying",
+    "quietTags": ["slow-and-gentle", "solitude"],
+    "pages": 288
+  },
+  {
+    "title": "The Sound of a Wild Snail Eating",
+    "author": ["Elisabeth Tova Bailey"],
+    "isbn": "9781399418997", "format": "hardback", "genre": "Non-fiction", "price": { "amount": 12.99, "currency": "GBP" },
+    "blurb": "A woodland snail lives beside Elisabeth Tova Bailey's bed. She is too ill to get up, and it is the one creature moving at a speed she can follow, so she watches it. What begins as a way to pass the hours becomes close, curious attention to how a snail eats, sleeps and explores. Part memoir and part natural history, it is a small, still book about illness and unlikely company. Best read in a quiet room.",
+    "contentNote": "serious chronic illness, confinement to bed",
+    "quietTags": ["slow-and-gentle", "small-cast", "solitude"],
+    "pages": 192
   }
 ]
