@@ -13,6 +13,8 @@ function staticCatalogue(): Plugin {
         JSON.parse(source) // Stop the build rather than publish a broken catalogue.
         this.emitFile({ type: 'asset', fileName: `api/${name}.json`, source })
       }
+      // Without a server there is nobody to take an order. server/checkout.ts answers this instead when there is.
+      this.emitFile({ type: 'asset', fileName: 'api/checkout.json', source: '{"open":false}' })
     },
   }
 }
@@ -21,5 +23,5 @@ function staticCatalogue(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [vue(), staticCatalogue()],
-  build: { rollupOptions: { input: ['index.html', 'merchandise.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'merchandise.html', 'review.html'] } },
 })

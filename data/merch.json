@@ -3,35 +3,43 @@
     "id": "mug",
     "name": "Mug",
     "kind": "mug",
-    "price": null,
-    "description": "A ceramic mug"
+    "price": { "amount": 10, "currency": "GBP" },
+    "description": "A ceramic mug for the long middle of a book. Fill it, find your page, and let it warm your hands while you read. If the chapter turns out to be a good one and the last inch goes cold, nobody needs to know.",
+    "image": { "file": "mug.svg", "alt": "Drawing of a cream mug with a yellow stripe, steam rising from it" }
   },
   {
     "id": "tea",
     "name": "Tea",
     "kind": "tea",
-    "price": null,
-    "description": "Tea bag: jasmine, green tea, and chamomile"
+    "price": { "amount": 10, "currency": "GBP" },
+    "description": "Jasmine tea, in a tea bag, so there is nothing to measure. Put the kettle on, choose a chapter, and take the few minutes while it brews for yourself. Jasmine tea usually contains some caffeine, if you're planning an early night.",
+    "contents": "Ingredients: jasmine tea",
+    "image": { "file": "tea.svg", "alt": "Drawing of a tea bag on a string, with a small white flower beside it" }
   },
   {
     "id": "candle",
     "name": "Candle",
     "kind": "candle",
-    "price": null,
-    "description": "A scented candle"
+    "price": { "amount": 10, "currency": "GBP" },
+    "description": "A lavender candle for evenings with no plans. Light it when you sit down with a book, and blow it out when you're done: a small way to mark the time as your own. Keep a lamp on as well, for the small print.",
+    "contents": "Scent: lavender",
+    "image": { "file": "candle.svg", "alt": "Drawing of a lit candle in a dark pink holder with a plain label" }
   },
   {
     "id": "blanket",
     "name": "Blanket",
     "kind": "blanket",
-    "price": null,
-    "description": "A soft, warm blanket"
+    "price": { "amount": 10, "currency": "GBP" },
+    "description": "A soft, warm blanket for the sofa, the armchair or the end of the bed. Pull it over your knees for one chapter, or up to your chin for several. It goes well with rain on the window and a phone left in another room.",
+    "image": { "file": "blanket.svg", "alt": "Drawing of a folded blanket in yellow, cream and tan, with a blue fringed end hanging over the front" }
   },
   {
     "id": "socks",
     "name": "Socks",
     "kind": "socks",
-    "price": null,
-    "description": "Warm, cozy socks"
+    "price": { "amount": 10, "currency": "GBP" },
+    "description": "Warm, cosy socks for days when you aren't going anywhere. Good for cold floors, for feet tucked under you on the sofa, and for the quiet walk to the kitchen between chapters. No one has to see them but you.",
+    "contents": "Size: free size",
+    "image": { "file": "socks.svg", "alt": "Drawing of a pair of cream socks with yellow cuffs and dark pink stripes" }
   }
 ]
