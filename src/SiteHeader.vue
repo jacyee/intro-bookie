@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { watchEffect } from 'vue'
+import { pileCount } from './pile'
 import { stored } from './stored'
 
-defineProps<{ page: 'books' | 'merchandise' }>()
+defineProps<{ page: 'books' | 'merchandise' | 'review' }>()
 
 const dimmed = stored<boolean>(
   'intro-bookie:dimmed',
@@ -20,6 +21,7 @@ watchEffect(() => {
     <nav class="site-nav" aria-label="Shop">
       <a href="./" :aria-current="page === 'books' ? 'page' : undefined">Books</a>
       <a href="./merchandise.html" :aria-current="page === 'merchandise' ? 'page' : undefined">Merchandise</a>
+      <a href="#pile-heading">Your pile<template v-if="pileCount"> ({{ pileCount }})</template></a>
     </nav>
     <button class="quiet-button" type="button" @click="dimmed = !dimmed">
       {{ dimmed ? 'Turn the lights up' : 'Dim the lights' }}

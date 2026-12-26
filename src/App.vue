@@ -62,8 +62,8 @@ onUnmounted(() => removeEventListener('hashchange', openFromAddress))
     <section class="intro">
       <h1>Take your time. Nobody will ask if you need help.</h1>
       <p>
-        A small book store for introverts. Pull a book off the shelf to read about it. You can't order here yet, but
-        you can browse and keep a pile.
+        A small book store for introverts. Pull a book off the shelf to read about it. Keep a pile of
+        anything you like, and look it over whenever you're ready.
       </p>
     </section>
 

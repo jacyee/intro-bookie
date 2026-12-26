@@ -150,6 +150,13 @@ function checkMerch() {
     if (!kinds.includes(item.kind)) problems.push(`kind must be one of ${kinds.join(', ')}`)
     if (item.description !== null && !isText(item.description)) problems.push('description must be null or text')
     if (item.contents !== undefined && !isText(item.contents)) problems.push('contents must be text, or left out')
+    if (item.image !== undefined) {
+      if (!isText(item.image?.file) || !isText(item.image?.alt)) {
+        problems.push('image must have a file and an alt description, or be left out')
+      } else if (!existsSync(path.join(root, 'public/merch', item.image.file))) {
+        problems.push(`image public/merch/${item.image.file} does not exist`)
+      }
+    }
     if (item.price !== null && !isPrice(item.price)) {
       problems.push('price must be null or like { "amount": 9.99, "currency": "USD" }')
     }

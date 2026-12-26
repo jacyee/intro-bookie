@@ -12,8 +12,10 @@ export interface MerchItem {
   kind: MerchKind
   price: Price | null
   description: string | null
-  /** Ingredients, allergens, scent or material. */
+  /** Ingredients, allergens, scent, material or size. */
   contents?: string
+  /** A file in `public/merch/`, with a description for people who can't see it. */
+  image?: { file: string; alt: string }
 }
 
 /** Prefixed so it cannot clash with a book's key. */

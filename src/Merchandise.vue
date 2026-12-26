@@ -32,8 +32,8 @@ onMounted(loadCatalogues)
     <section class="intro">
       <h1>A few things for staying in.</h1>
       <p>
-        Cosy company for a book. Look for as long as you like. You can't order here yet, but you can browse and keep a
-        pile.
+        Cosy company for a book. Look for as long as you like, and keep a pile of anything you want. The pictures are
+        drawings, so the real things may look different.
       </p>
     </section>
 
@@ -48,7 +48,10 @@ onMounted(loadCatalogues)
 
     <ul v-else class="merch">
       <li v-for="item in items" :id="item.id" :key="item.id">
-        <h2 :class="cloths[item.kind]">{{ item.name }}</h2>
+        <div class="merch-top" :class="cloths[item.kind]">
+          <img v-if="item.image" :src="`./merch/${item.image.file}`" :alt="item.image.alt" width="320" height="200" />
+          <h2>{{ item.name }}</h2>
+        </div>
         <div class="merch-body">
           <p>{{ item.description ?? 'Details to come' }}</p>
           <p v-if="item.contents" class="note">{{ item.contents }}</p>

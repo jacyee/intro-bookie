@@ -4,7 +4,7 @@
 
 1. `data/books.json` holds every book, and `data/merch.json` all merchandise. They are the only data stores.
 2. `server/index.ts` reads those files on each request to `GET /api/books.json` and `GET /api/merch.json`, so edits appear on refresh without a restart. The same server delivers the page: live from source with `npm run dev`, or from `dist/` with `npm start`. The public site on GitHub Pages has no server: the build copies both files to the same paths, so changes appear there after the next deploy.
-3. There are two pages: `index.html` runs `src/App.vue` (books) and `merchandise.html` runs `src/Merchandise.vue`. Each fetches both files once on load through `src/catalogue.ts`, because the pile can hold either. `src/App.vue` does all mood filtering in the browser.
+3. There are three pages: `index.html` runs `src/App.vue` (books), `merchandise.html` runs `src/Merchandise.vue` and `review.html` runs `src/Review.vue` (cart review and checkout). Each fetches both files once on load through `src/catalogue.ts`, because the pile can hold either. `src/App.vue` does all mood filtering in the browser.
 4. `shared/book.ts` defines the `Book` type and the quiet tags; `shared/merch.ts` defines merchandise. The server does not validate entries against them, so a malformed entry reaches the page. The onboarding setup check catches most such mistakes.
 
 ## Where to change things
@@ -15,7 +15,8 @@
 | Merchandise | `data/merch.json` |
 | Book page content and filtering | `src/App.vue` |
 | Merchandise page content | `src/Merchandise.vue` |
-| The pile, on both pages | `src/PileSection.vue` and `src/pile.ts` |
+| The pile | `src/pile.ts`, `src/PileList.vue` (the list) and `src/PileSection.vue` (below the shelf and merchandise) |
+| Review and checkout | `src/Review.vue`, `src/checkout.ts` and `server/checkout.ts` |
 | Navigation and the light switch | `src/SiteHeader.vue` |
 | Colours, spacing, light and dim themes | `src/style.css` (theme colours are variables at the top) |
 | What gets remembered on the device | `src/stored.ts` and its uses in `src/pile.ts` and `src/SiteHeader.vue` |
